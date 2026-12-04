@@ -1,13 +1,12 @@
 #include <iostream>
 #include<enemigo.h>
 
-Enemigo::Enemigo(int healty, int damage, int x, int y, int z, int radio){
+Enemigo::Enemigo(int healty, int damage, int x, int y, int radio){
     this->damage=damage;
     this->healty=healty;
     this->radio=radio;
     this->x=x;
     this->y=y;
-    this->z=z;
 }
 
 void Enemigo::setDamage(int damage){
@@ -22,10 +21,9 @@ void Enemigo::setRadio(int radio){
     this->radio=radio;
 }
 
-void Enemigo::setCoordenadas(int x, int y, int z){
+void Enemigo::setCoordenadas(int x, int y){
     this->x=x;
     this->y=y;
-    this->z=z;
 }
 
 int Enemigo::getDamage(){
@@ -46,8 +44,4 @@ int Enemigo::getX(){
 
 int Enemigo::getY(){
     return y;
-}
-
-int Enemigo::getZ(){
-    return z;
 }
