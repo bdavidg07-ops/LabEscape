@@ -1,7 +1,7 @@
-
 #pragma once
+#include "Entidad.h"
 
-class Enemigo{
+class Enemigo: public Entidad{
 protected:
     int healty, damage, x, y, radio;
 public:

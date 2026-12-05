@@ -1,5 +1,5 @@
 #include <iostream>
-#include<enemigo.h>
+#include "enemigo.h"
 
 Enemigo::Enemigo(int healty, int damage, int x, int y, int radio){
     this->damage=damage;
