@@ -1,3 +1,5 @@
+#ifdef GI_H
+#define GI_H
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <string>
 #include "EscenaBase.h"
@@ -26,3 +28,4 @@ private:
 	static Game *instance;
 	Game();
 };
+#endif

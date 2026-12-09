@@ -1,3 +1,5 @@
+#ifndef ENEMIGO_H
+#define ENEMIGO_H
 #pragma once
 #include "Entidad.h"
 
@@ -17,3 +19,4 @@ public:
     int getRadio();
     int recibirDaño();
 };
+#endif

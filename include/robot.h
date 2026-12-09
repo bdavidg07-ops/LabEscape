@@ -1,5 +1,7 @@
 #pragma once
-#include<enemigo.h>
+#ifdef ROBOT_H
+#define ROBOT_H
+#include"enemigo.h"
 #include <SFML/System/Vector2.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Texture.hpp>
@@ -20,3 +22,4 @@ public:
     void dibujar(sf::RenderWindow &w) override;
     sf::Sprite &getSprite();
 };
+#endif

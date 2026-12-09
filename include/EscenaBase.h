@@ -1,3 +1,5 @@
+#ifndef ESCENABASE_H
+#define ESCENABASE_H
 #include <vector>
 #include "Entidad.h"
 
@@ -24,3 +26,4 @@ public:
 	/// eliminar un actor de la escena
 	void remove(Entidad *e);
 };
+#endif

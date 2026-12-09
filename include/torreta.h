@@ -1,4 +1,6 @@
-#include <enemigo.h>
+#ifndef TORRETA_H
+#define TORRETA_H
+#include "enemigo.h"
 #include <SFML/System/Vector2.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Texture.hpp>
@@ -14,5 +16,6 @@ public:
     void setLack(int);
     int getLack();
     void dibujar(sf::RenderWindow &w) override;
-    sf::Sprite &Torreta::getSprite();
+    sf::Sprite &getSprite();
 };
+#endif
