@@ -74,14 +74,3 @@ Habitacion * Laboratorio::getHabActual(){
 Grafo & Laboratorio::getMapa(){
     return mapa;
 }
-
-int main(){
-    Laboratorio lab;
-    cout << lab.getHabActual()->getNombre() << endl;
-    bool exito = lab.moverJugador(7);
-    cout<<exito<<endl;
-    lab.moverJugador(1); // Almacen
-    lab.moverJugador(2); // Laboratorio químico
-    lab.moverJugador(5); // Servidores
-
-}
