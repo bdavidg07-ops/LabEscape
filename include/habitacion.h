@@ -1,6 +1,7 @@
 #ifndef habitacion_h
 #define habitacion_h
 
+#include <iostream>
 #include <string>
 using namespace std;
 
