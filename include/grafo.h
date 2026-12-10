@@ -3,6 +3,8 @@
 
 #include "puerta.h"
 #include <vector>
+#include <queue>
+#include <stack>
 
 class Grafo{
     //Atributos
@@ -19,6 +21,7 @@ class Grafo{
         void agregarHabitacion(Habitacion*);
         void agregarPuerta(Puerta*);
         Habitacion* buscarHabitacion(int); //id habitacion
+        vector<Habitacion *> buscarVecinos(int);
         void DFS(int);
         void BFS(int);
 };

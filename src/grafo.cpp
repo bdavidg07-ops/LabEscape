@@ -28,9 +28,9 @@ void Grafo::agregarHabitacion(Habitacion * habitacion){
 }
 
 void Grafo::agregarPuerta(Puerta * puerta){
-    if(habitaciones.size()>=8){
+    //if(habitaciones.size()>=8){
         puertas.push_back(puerta);
-    }
+    //}
 }
 
 Habitacion * Grafo::buscarHabitacion(int id){
@@ -43,5 +43,60 @@ Habitacion * Grafo::buscarHabitacion(int id){
         }
     }
     return nullptr;
-
 } // id habitacion
+
+vector<Habitacion*>Grafo::buscarVecinos(int inicial){
+    vector<Habitacion*> vecinos;
+    Habitacion* p = buscarHabitacion(inicial);
+    if(p != nullptr){
+        for (int i = 0; i < puertas.size(); i++)
+        {
+            if (puertas[i]->getHabA() == p)
+            {
+                vecinos.push_back(puertas[i]->getHabB());
+            }
+            else if (puertas[i]->getHabB() == p)
+            {
+                vecinos.push_back(puertas[i]->getHabA());
+            }
+        }
+        return vecinos;
+    }
+    return vecinos;
+}
+
+void Grafo::DFS(int id){
+    Habitacion* p = buscarHabitacion(id);
+    if(p == nullptr || p->getVisitada()){
+        return;
+    }
+    p->setVisitada(true);
+    cout<<p->getNombre()<<" <-------> ";
+    vector<Habitacion *> vecinos = buscarVecinos(id);
+    for(int i = 0; i< vecinos.size(); i++){
+        if(!vecinos[i]->getVisitada()){
+            DFS(vecinos[i]->getId());
+        }
+    }
+}
+
+int main(){
+    Grafo grafo;
+    Habitacion a(1,"a","",false,false,false,false,false);
+    Habitacion b(a);
+    Habitacion c(a);
+    Habitacion d(a);
+    b.setNombre("b"); b.setId(2);
+    c.setNombre("c"); c.setId(3);
+    d.setNombre("d"); d.setId(4);
+    Puerta p1( 1 ,"enlace 1",false,false,&a,&b );
+    Puerta p2( 2 ,"enlace 2",false,false,&b,&c );
+    Puerta p3( 3 ,"enlace 3",false,false,&c,&d );
+    grafo.agregarPuerta(&p1);grafo.agregarPuerta(&p2);grafo.agregarPuerta(&p3);
+    grafo.agregarHabitacion(&a);
+    grafo.agregarHabitacion(&b);
+    grafo.agregarHabitacion(&c);
+    grafo.agregarHabitacion(&d);
+    grafo.DFS(1);
+    return 0;
+}
