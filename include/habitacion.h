@@ -36,7 +36,7 @@ class habitacion{
         void setDesafioCompletado(bool);
         void setVisitada(bool);
         //
-        void mostarInformacion();
+        void mostrarInformacion();
 };
 
 #endif
