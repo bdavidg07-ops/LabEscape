@@ -75,6 +75,7 @@ void Jugador::recogerObjeto(Objeto objeto) {
 
 void Jugador::usarObjeto(int id) {
 
+    // Comprobar si el objeto existe
     if (!inventario.buscarObjeto(id)) {
         cout << "No tienes ese objeto." << endl;
         return;
@@ -82,14 +83,38 @@ void Jugador::usarObjeto(int id) {
 
     Objeto* objeto = inventario.obtenerObjeto(id);
 
+    // IDENTIFICAR TIPO DE OBJETO
+
     if (objeto->getTipo() == "Salud") {
+
+        if (vida == vidaMaxima) {
+            cout << "Tu vida ya esta al maximo." << endl;
+            return;
+        }
+
         curar(30);
         inventario.eliminarObjeto(id);
 
         cout << "Has utilizado un botiquin." << endl;
+        cout << "Vida actual: " << vida << endl;
     }
+
+    else if (objeto->getTipo() == "Acceso") {
+
+        cout << "Tienes una tarjeta de seguridad." << endl;
+        cout << "Puedes utilizarla en puertas restringidas." << endl;
+
+    }
+
+    else if (objeto->getTipo() == "Herramienta") {
+
+        cout << "Tienes una herramienta disponible." << endl;
+        cout << "Puedes utilizarla en ciertos mecanismos." << endl;
+
+    }
+
     else {
-        cout << "Este objeto requiere una interaccion especial." << endl;
+        cout << "No se reconoce el tipo de objeto." << endl;
     }
 }
 
