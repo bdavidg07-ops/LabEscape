@@ -47,13 +47,3 @@ void Puerta::mostrarInformacion(){
     cout<<endl;
     B->mostrarInformacion();
 }
-int main(){
-    Habitacion x(1,"Pelon House","La casa del pelonchito monito", false,false,false,false,true);
-    Habitacion y(x);
-    y.setNombre("Blue Cat");
-    y.setDescripcion("Donde el pelonchito hace sus calvoaventuras.");
-    Habitacion * A = &x;
-    Habitacion * B = &y;
-    Puerta test(1,"Pointer Rojo con remix y centenarios atrás",true,false,A,B);
-    test.mostrarInformacion();
-}
