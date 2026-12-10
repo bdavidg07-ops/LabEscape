@@ -24,7 +24,7 @@ class Habitacion{
         bool EsSalida(); //saber si es salida
         bool getDesafio(); //¿Tiene desafio?
         bool getDesafioCompletado(); //¿Desafio completado?
-        bool getVisitada(); //¿Visitada?
+        bool getVisitada(); //¿Visitada? EXCLUSIVO BFS Y DFS
         //Setters
         void setId(int);
         void setNombre(string);

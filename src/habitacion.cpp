@@ -61,10 +61,10 @@ void Habitacion::setVisitada(bool visitada){
 } 
 void Habitacion::mostrarInformacion(){
     cout<<"Habitacion: "<<nombre<<endl<<"Descripcion: "<<descripcion<<endl;
-    if(visitada){
+    /*if(visitada){
         cout<<"Visitada."<<endl;
     }
     else{
         cout<<"No visitada."<<endl;
-    }
+    }*/
 }

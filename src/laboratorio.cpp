@@ -42,11 +42,28 @@ bool Laboratorio::moverJugador(int id){
     vector<Habitacion*> v = mapa.buscarVecinos(habitacionActual->getId());
     for (int i = 0; i < v.size(); i++)
     {
-        if(id == v[i]->getId()){
+        if (id == Ex.getId() && id == v[i]->getId() && Ex.EsSalida() && Ex.getDesafioCompletado())
+        {
+            habitacionActual = v[i];
+            cout << "Dirigiendote a ";
+            habitacionActual->mostrarInformacion();
+            cout << endl;
+            cout << "FELICIDADES, LOGRASTE ESCAPAR." << endl;
+            return true;
+        }
+        else if (id == Ex.getId() && id == v[i]->getId() && Ex.EsSalida() && !Ex.getDesafioCompletado())
+        {
+            cout << "Dirigiendote a ";
+            habitacionActual->mostrarInformacion();
+            cout << endl;
+            cout << "Ya casi lo logras, solo necesitas resolver un último desafío." << endl;
+            return false;
+        }
+        else if(id == v[i]->getId()){
             habitacionActual=v[i];
             cout<<"Dirigiendote a ";habitacionActual->mostrarInformacion();cout<<endl;
             return true;
-        }
+        } 
     }
     return false;
     
