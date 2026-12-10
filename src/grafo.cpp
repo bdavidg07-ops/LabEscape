@@ -1,23 +1,5 @@
 #include "grafo.h"
 
-/*//Atributos
-    private:
-        vector<Habitacion*> habitaciones;
-        vector<Puerta*> puertas;
-
-        //Metodos
-    public:
-        //Constructor
-        Grafo();
-        Grafo(const Grafo&);
-        //Setters
-        void agregarHabitacion(Habitacion&);
-        void agregarPuerta(Puerta&);
-        Habitacion* buscarHabitacion(int); //id habitacion
-        void DFS(int);
-        void BFS(int);
-};*/
-
 Grafo::Grafo(){
     habitaciones.reserve(8);
 }
@@ -108,27 +90,4 @@ void Grafo::reiniciarEstados(){
     for(int i = 0; i < habitaciones.size(); i++){
         habitaciones[i]->setVisitada(false);
     }
-}
-
-int main(){
-    Grafo grafo;
-    Habitacion a(1,"a","",false,false,false,false,false);
-    Habitacion b(a);
-    Habitacion c(a);
-    Habitacion d(a);
-    b.setNombre("b"); b.setId(2);
-    c.setNombre("c"); c.setId(3);
-    d.setNombre("d"); d.setId(4);
-    Puerta p1( 1 ,"enlace 1",false,false,&a,&b );
-    Puerta p2( 2 ,"enlace 2",false,false,&b,&c );
-    Puerta p3( 3 ,"enlace 3",false,false,&c,&d );
-    grafo.agregarPuerta(&p1);grafo.agregarPuerta(&p2);grafo.agregarPuerta(&p3);
-    grafo.agregarHabitacion(&a);
-    grafo.agregarHabitacion(&b);
-    grafo.agregarHabitacion(&c);
-    grafo.agregarHabitacion(&d);
-    grafo.DFS(1);
-    grafo.reiniciarEstados();
-    grafo.BFS(1);
-    return 0;
 }
