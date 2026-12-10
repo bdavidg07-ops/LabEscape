@@ -3,7 +3,7 @@
 #include <SFML/Graphics/Color.hpp>
 #include <iostream>
 #include <SFML/Window/Keyboard.hpp>
-
+#include <cmath>
 using namespace std;
 
 // CONSTRUCTOR
@@ -121,26 +121,44 @@ void Jugador::actualizar(float elapsed) {
 
     float velocidad = 200.0f;
 
-    // MOVIMIENTO HACIA ARRIBA
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)) {
-        posicionY -= velocidad * elapsed;
-    }
+    // Variables para almacenar la direccion
+    float movimientoX = 0;
+    float movimientoY = 0;
 
-    // MOVIMIENTO HACIA ABAJO
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) {
-        posicionY += velocidad * elapsed;
-    }
-
-    // MOVIMIENTO HACIA LA IZQUIERDA
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A)) {
-        posicionX -= velocidad * elapsed;
-    }
-
-    // MOVIMIENTO HACIA LA DERECHA
+    // MOVIMIENTO HORIZONTAL
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) {
-        posicionX += velocidad * elapsed;
+        movimientoX += 1;
     }
 
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A)) {
+        movimientoX -= 1;
+    }
+
+    // MOVIMIENTO VERTICAL
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) {
+        movimientoY += 1;
+    }
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)) {
+        movimientoY -= 1;
+    }
+
+    // CORREGIR VELOCIDAD DIAGONAL
+    float magnitud = sqrt(
+        movimientoX * movimientoX +
+        movimientoY * movimientoY
+    );
+
+    if (magnitud > 0) {
+        movimientoX /= magnitud;
+        movimientoY /= magnitud;
+    }
+
+    // ACTUALIZAR POSICION
+    posicionX += movimientoX * velocidad * elapsed;
+    posicionY += movimientoY * velocidad * elapsed;
+
+    // LIMITAR MOVIMIENTO
     limitarMovimiento();
 }
 
