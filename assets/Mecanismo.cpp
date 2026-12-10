@@ -1,0 +1,83 @@
+#include "../include/Mecanismo.h"
+#include <iostream>
+
+using namespace std;
+
+// CONSTRUCTORES
+Mecanismo::Mecanismo() {
+    id = 0;
+    nombre = "";
+    descripcion = "";
+    tipo = "";
+    activo = false;
+    resuelto = false;
+}
+
+Mecanismo::Mecanismo(int id, string nombre,
+                     string descripcion, string tipo) {
+    this->id = id;
+    this->nombre = nombre;
+    this->descripcion = descripcion;
+    this->tipo = tipo;
+    activo = false;
+    resuelto = false;
+}
+
+// GET
+int Mecanismo::getId() { return id; }
+
+string Mecanismo::getNombre() { return nombre; }
+
+string Mecanismo::getDescripcion() { return descripcion; }
+
+string Mecanismo::getTipo() { return tipo; }
+
+bool Mecanismo::estaActivo() { return activo; }
+
+bool Mecanismo::estaResuelto() { return resuelto; }
+
+// SET
+void Mecanismo::setNombre(string nombre) {
+    this->nombre = nombre;
+}
+
+void Mecanismo::setDescripcion(string descripcion) {
+    this->descripcion = descripcion;
+}
+
+void Mecanismo::setTipo(string tipo) {
+    this->tipo = tipo;
+}
+
+// METODOS
+
+void Mecanismo::activar() {
+    if (!resuelto) {
+        activo = true;
+    }
+}
+
+bool Mecanismo::resolver() {
+    if (activo && !resuelto) {
+        resuelto = true;
+        activo = false;
+        return true;
+    }
+
+    return false;
+}
+
+void Mecanismo::reiniciar() {
+    activo = false;
+    resuelto = false;
+}
+
+void Mecanismo::mostrarInformacion() {
+    cout << "\n=== MECANISMO ===" << endl;
+    cout << "ID: " << id << endl;
+    cout << "Nombre: " << nombre << endl;
+    cout << "Descripcion: " << descripcion << endl;
+    cout << "Tipo: " << tipo << endl;
+    cout << "Activo: " << (activo ? "Si" : "No") << endl;
+    cout << "Resuelto: " << (resuelto ? "Si" : "No") << endl;
+}
