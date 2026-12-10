@@ -4,7 +4,7 @@
 #include <string>
 using namespace std;
 
-class habitacion{
+class Habitacion{
     //atributos
     private:
         int id;
@@ -13,10 +13,8 @@ class habitacion{
     //Metodos
     public:
         //Constructores
-        habitacion(int=0,string="test",string="Prueba",bool,bool,bool,bool,bool=false);
-        habitacion(const habitacion&);
-        //Destructor
-        ~habitacion();
+        Habitacion(int,string,string,bool,bool,bool,bool,bool);
+        Habitacion(const Habitacion&);
         //Getters
         int getId();
         string getNombre();
