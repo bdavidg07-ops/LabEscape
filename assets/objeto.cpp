@@ -10,6 +10,8 @@ Objeto::Objeto() {
     this->nombre = "";
     this->descripcion = "";
     this->tipo = "";
+    posicionX = 0;
+    posicionY = 0;
 }
 
 Objeto::Objeto(int id, string nombre, string descripcion, string tipo) {
@@ -17,6 +19,8 @@ Objeto::Objeto(int id, string nombre, string descripcion, string tipo) {
     this->nombre = nombre;
     this->descripcion = descripcion;
     this->tipo = tipo;
+    posicionX = 0;
+    posicionY = 0;
 }
 
 // GET
@@ -36,6 +40,14 @@ string Objeto::getTipo() {
     return tipo;
 }
 
+float Objeto::getPosicionX() {
+    return posicionX;
+}
+
+float Objeto::getPosicionY() {
+    return posicionY;
+}
+
 // SET
 void Objeto::setId(int id) {
     this->id = id;
@@ -51,6 +63,11 @@ void Objeto::setDescripcion(string descripcion) {
 
 void Objeto::setTipo(string tipo) {
     this->tipo = tipo;
+}
+
+void Objeto::setPosicion(float x, float y) {
+    posicionX = x;
+    posicionY = y;
 }
 
 // METODOS

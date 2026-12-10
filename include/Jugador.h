@@ -35,6 +35,7 @@ public:
     void recogerObjeto(Objeto objeto);
     void usarObjeto(int id);
     void limitarMovimiento();
+    bool intentarRecogerObjeto(Objeto &objeto);
 
     // METODOS HEREDADOS
     void actualizar(float elapsed) override;

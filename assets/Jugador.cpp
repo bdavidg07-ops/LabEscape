@@ -116,6 +116,31 @@ void Jugador::limitarMovimiento() {
     }
 }
 
+bool Jugador::intentarRecogerObjeto(Objeto &objeto) {
+
+    // Calcular distancia entre jugador y objeto
+    float diferenciaX = posicionX - objeto.getPosicionX();
+    float diferenciaY = posicionY - objeto.getPosicionY();
+
+    float distancia = sqrt(
+        diferenciaX * diferenciaX +
+        diferenciaY * diferenciaY
+    );
+
+    // Comprobar si esta suficientemente cerca
+    if (distancia <= 40) {
+
+        // Agregar objeto al inventario
+        if (inventario.agregarObjeto(objeto)) {
+            cout << "Objeto recogido: "
+                 << objeto.getNombre() << endl;
+
+            return true;
+        }
+    }
+
+    return false;
+}
 // METODOS HEREDADOS
 void Jugador::actualizar(float elapsed) {
 
