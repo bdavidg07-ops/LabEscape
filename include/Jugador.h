@@ -1,16 +1,16 @@
-
 #ifndef JUGADOR_H
 #define JUGADOR_H
-
 #include "Entidad.h"
 #include "Inventario.h"
-
+#include <SFML/Window/Keyboard.hpp>
 class Jugador : public Entidad {
 private:
     int vida;
     int vidaMaxima;
     float posicionX;
     float posicionY;
+    float anchoVentana;
+    float altoVentana;
 
     Inventario inventario;
 
@@ -34,6 +34,7 @@ public:
 
     void recogerObjeto(Objeto objeto);
     void usarObjeto(int id);
+    void limitarMovimiento();
 
     // METODOS HEREDADOS
     void actualizar(float elapsed) override;
