@@ -1,5 +1,5 @@
 #pragma once
-#ifdef ROBOT_H
+#ifndef ROBOT_H
 #define ROBOT_H
 #include"enemigo.h"
 #include <SFML/System/Vector2.hpp>

@@ -1,6 +1,8 @@
 #ifndef ESCENABASE_H
 #define ESCENABASE_H
 #include <vector>
+#include<SFML/Graphics/Texture.hpp>
+#include<SFML/Graphics/Sprite.hpp>
 #include "Entidad.h"
 
 class BaseScene {

@@ -1,4 +1,4 @@
-#ifdef GI_H
+#ifndef GI_H
 #define GI_H
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <string>
