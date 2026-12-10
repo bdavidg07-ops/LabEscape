@@ -8,11 +8,26 @@ class Laboratorio{
     private:
         Grafo mapa;
         Habitacion* habitacionActual;
-    //Metodos
+        Habitacion R;
+        Habitacion A;
+        Habitacion L;
+        Habitacion E;
+        Habitacion Seg;
+        Habitacion Serv;
+        Habitacion C;
+        Habitacion Ex;
+        Puerta P1;
+        Puerta P2;
+        Puerta P3;
+        Puerta P4;
+        Puerta P5;
+        Puerta P6;
+        Puerta P7;
+        Puerta P8;
+        // Metodos
     public:
         //Constructor
         Laboratorio();
-        Laboratorio(const Laboratorio &);
         //
         void crearMapa();
         void mostrarMapa();
