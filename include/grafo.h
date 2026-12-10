@@ -24,6 +24,7 @@ class Grafo{
         vector<Habitacion *> buscarVecinos(int);
         void DFS(int);
         void BFS(int);
+        void reiniciarEstados();
 };
 
 #endif

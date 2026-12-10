@@ -80,6 +80,36 @@ void Grafo::DFS(int id){
     }
 }
 
+void Grafo::BFS(int id){
+    Habitacion* p = buscarHabitacion(id);
+    if(p == nullptr){
+        return;
+    }
+    queue<Habitacion*> habitaciones;
+    p->setVisitada(true);
+    habitaciones.push(p);
+    vector<Habitacion*> v;
+    while(!habitaciones.empty()){
+        cout << habitaciones.front()->getNombre() << " <---------> " << endl;
+        v = buscarVecinos(habitaciones.front()->getId());
+        for (int i = 0; i < v.size(); i++)
+        {
+            if(!v[i]->getVisitada()){
+                v[i]->setVisitada(true);
+                habitaciones.push(v[i]);
+            }
+        }
+        habitaciones.pop();
+    }
+}
+
+void Grafo::reiniciarEstados(){
+    cout<<endl<<"Reiniciando estados de las Habitaciones a no visitados."<<endl;
+    for(int i = 0; i < habitaciones.size(); i++){
+        habitaciones[i]->setVisitada(false);
+    }
+}
+
 int main(){
     Grafo grafo;
     Habitacion a(1,"a","",false,false,false,false,false);
@@ -98,5 +128,7 @@ int main(){
     grafo.agregarHabitacion(&c);
     grafo.agregarHabitacion(&d);
     grafo.DFS(1);
+    grafo.reiniciarEstados();
+    grafo.BFS(1);
     return 0;
 }
