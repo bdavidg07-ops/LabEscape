@@ -2,6 +2,7 @@
 #define JUGADOR_H
 #include "Entidad.h"
 #include "Inventario.h"
+#include "Historial.h"
 #include <SFML/Window/Keyboard.hpp>
 class Jugador : public Entidad {
 private:
@@ -13,6 +14,7 @@ private:
     float altoVentana;
 
     Inventario inventario;
+    Historial historial;
 
 public:
     // CONSTRUCTOR
@@ -36,6 +38,8 @@ public:
     void usarObjeto(int id);
     void limitarMovimiento();
     bool intentarRecogerObjeto(Objeto &objeto);
+    void registrarEvento(string evento);
+    void mostrarHistorial();
 
     // METODOS HEREDADOS
     void actualizar(float elapsed) override;

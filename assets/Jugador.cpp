@@ -4,6 +4,7 @@
 #include <iostream>
 #include <SFML/Window/Keyboard.hpp>
 #include <cmath>
+#include <string>
 using namespace std;
 
 // CONSTRUCTOR
@@ -37,24 +38,40 @@ void Jugador::setPosicion(float x, float y) {
 
 // METODOS
 void Jugador::recibirDanio(int cantidad) {
-
     if (cantidad > 0) {
         vida -= cantidad;
 
         if (vida < 0) {
             vida = 0;
         }
+
+        historial.registrarEvento(
+            "El jugador recibio " + to_string(cantidad) + " puntos de dano."
+        );
+
+        if (vida == 0) {
+            historial.registrarEvento("El jugador ha sido derrotado.");
+        }
     }
 }
 
 void Jugador::curar(int cantidad) {
+    if (cantidad > 0 && vida < vidaMaxima) {
 
-    if (cantidad > 0) {
+        int vidaAnterior = vida;
+
         vida += cantidad;
 
         if (vida > vidaMaxima) {
             vida = vidaMaxima;
         }
+
+        int vidaRecuperada = vida - vidaAnterior;
+
+        historial.registrarEvento(
+            "El jugador recupero " +
+            to_string(vidaRecuperada) + " puntos de vida."
+        );
     }
 }
 
@@ -97,6 +114,7 @@ void Jugador::usarObjeto(int id) {
 
         cout << "Has utilizado un botiquin." << endl;
         cout << "Vida actual: " << vida << endl;
+        historial.registrarEvento("El jugador utilizo un botiquin.");
     }
 
     else if (objeto->getTipo() == "Acceso") {
@@ -160,12 +178,17 @@ bool Jugador::intentarRecogerObjeto(Objeto &objeto) {
             cout << "Objeto recogido: "
                  << objeto.getNombre() << endl;
 
+            historial.registrarEvento(
+                "El jugador recogio: " + objeto.getNombre());
+
             return true;
         }
     }
 
     return false;
 }
+
+
 // METODOS HEREDADOS
 void Jugador::actualizar(float elapsed) {
 
@@ -220,4 +243,12 @@ void Jugador::dibujar(sf::RenderWindow &w) {
     jugador.setPosition(sf::Vector2f(posicionX, posicionY));
 
     w.draw(jugador);
+}
+
+void Jugador::registrarEvento(string evento) {
+    historial.registrarEvento(evento);
+}
+
+void Jugador::mostrarHistorial() {
+    historial.mostrarHistorial();
 }
