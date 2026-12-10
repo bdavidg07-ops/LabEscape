@@ -252,3 +252,41 @@ void Jugador::registrarEvento(string evento) {
 void Jugador::mostrarHistorial() {
     historial.mostrarHistorial();
 }
+
+void Jugador::activarMecanismo(Mecanismo &mecanismo) {
+
+    if (mecanismo.estaResuelto()) {
+        cout << "Este mecanismo ya fue resuelto." << endl;
+        return;
+    }
+
+    mecanismo.activar();
+
+    cout << "Mecanismo activado: "
+         << mecanismo.getNombre() << endl;
+
+    historial.registrarEvento(
+        "El jugador activo el mecanismo: " +
+        mecanismo.getNombre()
+    );
+}
+
+bool Jugador::resolverMecanismo(Mecanismo &mecanismo) {
+
+    if (mecanismo.resolver()) {
+
+        cout << "Desafio resuelto: "
+             << mecanismo.getNombre() << endl;
+
+        historial.registrarEvento(
+            "El jugador resolvio: " +
+            mecanismo.getNombre()
+        );
+
+        return true;
+    }
+
+    cout << "No se pudo resolver el mecanismo. Intenta de nuevo." << endl;
+
+    return false;
+}

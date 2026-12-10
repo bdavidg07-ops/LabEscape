@@ -3,6 +3,7 @@
 #include "Entidad.h"
 #include "Inventario.h"
 #include "Historial.h"
+#include "Mecanismo.h"
 #include <SFML/Window/Keyboard.hpp>
 class Jugador : public Entidad {
 private:
@@ -40,6 +41,8 @@ public:
     bool intentarRecogerObjeto(Objeto &objeto);
     void registrarEvento(string evento);
     void mostrarHistorial();
+    void activarMecanismo(Mecanismo &mecanismo);
+    bool resolverMecanismo(Mecanismo &mecanismo);
 
     // METODOS HEREDADOS
     void actualizar(float elapsed) override;
