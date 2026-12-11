@@ -3,7 +3,6 @@
 
 #include "Entidad.h"
 #include "Objeto.h"
-
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 #include <string>
@@ -23,6 +22,9 @@ private:
     float posicionX;
     float posicionY;
 
+    // ESTADO DEL OBJETO
+    bool recogido;
+
 public:
     // CONSTRUCTOR
     ObjetoVisual(Objeto objeto);
@@ -35,6 +37,10 @@ public:
 
     // METODOS
     bool cargarImagen(string ruta);
+    void ajustarTamano(float ancho, float alto);
+
+    bool estaRecogido();
+    void recoger();
 
     // METODOS HEREDADOS
     void actualizar(float elapsed) override;

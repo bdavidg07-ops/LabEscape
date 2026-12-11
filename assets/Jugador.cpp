@@ -3,6 +3,7 @@
 #include <SFML/Window/Keyboard.hpp>
 #include <cmath>
 #include <string>
+#include "../include/ObjetoVisual.h"
 using namespace std;
 
 // CONSTRUCTOR
@@ -17,6 +18,7 @@ Jugador::Jugador()
 {
 }
 
+
 bool Jugador::cargarImagen(string ruta) {
 
     if (!textura.loadFromFile(ruta)) {
@@ -25,14 +27,43 @@ bool Jugador::cargarImagen(string ruta) {
         return false;
     }
 
+    // Colocar el origen en el centro de la imagen
+    sf::Vector2u dimensiones = textura.getSize();
+
+    sprite.setOrigin(sf::Vector2f(
+        dimensiones.x / 2.0f,
+        dimensiones.y / 2.0f
+    ));
+
     sprite.setPosition(sf::Vector2f(posicionX, posicionY));
 
     return true;
 }
 
+void Jugador::ajustarTamano(float ancho, float alto) {
+
+    sf::Vector2u dimensiones = textura.getSize();
+
+    if (dimensiones.x == 0 || dimensiones.y == 0) {
+        return;
+    }
+
+    float escalaX = ancho / dimensiones.x;
+    float escalaY = alto / dimensiones.y;
+
+    // Utilizar la escala menor para conservar las proporciones
+    float escala = escalaX < escalaY ? escalaX : escalaY;
+
+    sprite.setScale(sf::Vector2f(escala, escala));
+}
+
 // GET
 int Jugador::getVida() {
     return vida;
+}
+
+int Jugador::getVidaMaxima() {
+    return vidaMaxima;
 }
 
 float Jugador::getPosicionX() {
@@ -148,26 +179,46 @@ void Jugador::usarObjeto(int id) {
     }
 }
 
+void Jugador::mostrarInventario() {
+    inventario.mostrarInventario();
+}
+
+bool Jugador::tieneObjeto(int id) {
+    return inventario.buscarObjeto(id);
+}
+
 void Jugador::limitarMovimiento() {
 
-    // Limite izquierdo
-    if (posicionX < 15) {
-        posicionX = 15;
+    // Obtener el tamaño real del jugador
+    float mitadAncho = 15.0f;
+    float mitadAlto = 15.0f;
+
+    if (textura.getSize().x > 0 && textura.getSize().y > 0) {
+
+        sf::Vector2f escala = sprite.getScale();
+
+        mitadAncho = textura.getSize().x * abs(escala.x) / 2.0f;
+        mitadAlto = textura.getSize().y * abs(escala.y) / 2.0f;
     }
 
-    // Limite superior
-    if (posicionY < 15) {
-        posicionY = 15;
+    // LIMITE IZQUIERDO
+    if (posicionX < mitadAncho) {
+        posicionX = mitadAncho;
     }
 
-    // Limite derecho
-    if (posicionX > anchoVentana - 15) {
-        posicionX = anchoVentana - 15;
+    // LIMITE SUPERIOR
+    if (posicionY < mitadAlto) {
+        posicionY = mitadAlto;
     }
 
-    // Limite inferior
-    if (posicionY > altoVentana - 15) {
-        posicionY = altoVentana - 15;
+    // LIMITE DERECHO
+    if (posicionX > anchoVentana - mitadAncho) {
+        posicionX = anchoVentana - mitadAncho;
+    }
+
+    // LIMITE INFERIOR
+    if (posicionY > altoVentana - mitadAlto) {
+        posicionY = altoVentana - mitadAlto;
     }
 }
 
@@ -200,6 +251,19 @@ bool Jugador::intentarRecogerObjeto(Objeto &objeto) {
     return false;
 }
 
+bool Jugador::intentarRecogerObjeto(ObjetoVisual &objetoVisual) {
+
+    if (objetoVisual.estaRecogido()) {
+        return false;
+    }
+
+    if (intentarRecogerObjeto(objetoVisual.getObjeto())) {
+        objetoVisual.recoger();
+        return true;
+    }
+
+    return false;
+}
 
 // METODOS HEREDADOS
 void Jugador::actualizar(float elapsed) {

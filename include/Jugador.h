@@ -8,6 +8,7 @@
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 #include <string>
+class ObjetoVisual;
 using namespace std;
 class Jugador : public Entidad {
 private:
@@ -31,6 +32,7 @@ public:
 
     // GET
     int getVida();
+    int getVidaMaxima();
     float getPosicionX();
     float getPosicionY();
 
@@ -47,12 +49,16 @@ public:
     void usarObjeto(int id);
     void limitarMovimiento();
     bool intentarRecogerObjeto(Objeto &objeto);
+    bool intentarRecogerObjeto(ObjetoVisual &objetoVisual);
     void registrarEvento(string evento);
     void mostrarHistorial();
     void activarMecanismo(Mecanismo &mecanismo);
     bool resolverMecanismo(Mecanismo &mecanismo);
     bool resolverAcertijo(Mecanismo &mecanismo, string respuesta);
     bool cargarImagen(string ruta);
+    void ajustarTamano(float ancho, float alto);
+    void mostrarInventario();
+    bool tieneObjeto(int id);
 
     // METODOS HEREDADOS
     void actualizar(float elapsed) override;
