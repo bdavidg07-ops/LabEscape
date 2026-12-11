@@ -290,3 +290,29 @@ bool Jugador::resolverMecanismo(Mecanismo &mecanismo) {
 
     return false;
 }
+
+bool Jugador::resolverAcertijo(Mecanismo &mecanismo,
+                               string respuesta) {
+
+    if (mecanismo.resolver(respuesta)) {
+
+        cout << "Acertijo resuelto correctamente." << endl;
+
+        historial.registrarEvento(
+            "El jugador resolvio el acertijo: " +
+            mecanismo.getNombre()
+        );
+
+        return true;
+    }
+
+    cout << "Respuesta incorrecta." << endl;
+
+    historial.registrarEvento(
+        "El jugador intento resolver: " +
+        mecanismo.getNombre() +
+        " y fallo."
+    );
+
+    return false;
+}

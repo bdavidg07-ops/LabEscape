@@ -11,6 +11,7 @@ Mecanismo::Mecanismo() {
     tipo = "";
     activo = false;
     resuelto = false;
+    solucion = "";
 }
 
 Mecanismo::Mecanismo(int id, string nombre,
@@ -21,20 +22,50 @@ Mecanismo::Mecanismo(int id, string nombre,
     this->tipo = tipo;
     activo = false;
     resuelto = false;
+    solucion = "";
+}
+
+Mecanismo::Mecanismo(int id, string nombre,
+                     string descripcion, string tipo,
+                     string solucion) {
+
+    this->id = id;
+    this->nombre = nombre;
+    this->descripcion = descripcion;
+    this->tipo = tipo;
+    this->solucion = solucion;
+
+    activo = false;
+    resuelto = false;
 }
 
 // GET
-int Mecanismo::getId() { return id; }
+int Mecanismo::getId() { 
+    return id; 
+}
 
-string Mecanismo::getNombre() { return nombre; }
+string Mecanismo::getNombre() { 
+    return nombre; 
+}
 
-string Mecanismo::getDescripcion() { return descripcion; }
+string Mecanismo::getDescripcion() { 
+    return descripcion; }
 
-string Mecanismo::getTipo() { return tipo; }
+string Mecanismo::getTipo() { 
+    return tipo; 
+}
 
-bool Mecanismo::estaActivo() { return activo; }
+bool Mecanismo::estaActivo() { 
+    return activo; 
+}
 
-bool Mecanismo::estaResuelto() { return resuelto; }
+bool Mecanismo::estaResuelto() { 
+    return resuelto; 
+}
+
+string Mecanismo::getSolucion() {
+    return solucion;
+}
 
 // SET
 void Mecanismo::setNombre(string nombre) {
@@ -49,6 +80,9 @@ void Mecanismo::setTipo(string tipo) {
     this->tipo = tipo;
 }
 
+void Mecanismo::setSolucion(string solucion) {
+    this->solucion = solucion;
+}
 // METODOS
 
 void Mecanismo::activar() {
@@ -80,4 +114,17 @@ void Mecanismo::mostrarInformacion() {
     cout << "Tipo: " << tipo << endl;
     cout << "Activo: " << (activo ? "Si" : "No") << endl;
     cout << "Resuelto: " << (resuelto ? "Si" : "No") << endl;
+}
+
+bool Mecanismo::resolver(string respuesta) {
+
+    if (activo && !resuelto && respuesta == solucion) {
+
+        resuelto = true;
+        activo = false;
+
+        return true;
+    }
+
+    return false;
 }

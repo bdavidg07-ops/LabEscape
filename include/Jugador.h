@@ -5,6 +5,8 @@
 #include "Historial.h"
 #include "Mecanismo.h"
 #include <SFML/Window/Keyboard.hpp>
+#include <string>
+using namespace std;
 class Jugador : public Entidad {
 private:
     int vida;
@@ -43,6 +45,7 @@ public:
     void mostrarHistorial();
     void activarMecanismo(Mecanismo &mecanismo);
     bool resolverMecanismo(Mecanismo &mecanismo);
+    bool resolverAcertijo(Mecanismo &mecanismo, string respuesta);
 
     // METODOS HEREDADOS
     void actualizar(float elapsed) override;
