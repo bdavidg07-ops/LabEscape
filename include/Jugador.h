@@ -5,6 +5,8 @@
 #include "Historial.h"
 #include "Mecanismo.h"
 #include <SFML/Window/Keyboard.hpp>
+#include <SFML/Graphics/Texture.hpp>
+#include <SFML/Graphics/Sprite.hpp>
 #include <string>
 using namespace std;
 class Jugador : public Entidad {
@@ -15,6 +17,10 @@ private:
     float posicionY;
     float anchoVentana;
     float altoVentana;
+
+    // IMAGEN DEL JUGADOR
+    sf::Texture textura;
+    sf::Sprite sprite;
 
     Inventario inventario;
     Historial historial;
@@ -46,6 +52,7 @@ public:
     void activarMecanismo(Mecanismo &mecanismo);
     bool resolverMecanismo(Mecanismo &mecanismo);
     bool resolverAcertijo(Mecanismo &mecanismo, string respuesta);
+    bool cargarImagen(string ruta);
 
     // METODOS HEREDADOS
     void actualizar(float elapsed) override;

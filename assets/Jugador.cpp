@@ -1,6 +1,4 @@
 #include "../include/Jugador.h"
-#include <SFML/Graphics/CircleShape.hpp>
-#include <SFML/Graphics/Color.hpp>
 #include <iostream>
 #include <SFML/Window/Keyboard.hpp>
 #include <cmath>
@@ -8,13 +6,28 @@
 using namespace std;
 
 // CONSTRUCTOR
-Jugador::Jugador() {
-    vida = 100;
-    vidaMaxima = 100;
-    posicionX = 100;
-    posicionY = 100;
-    anchoVentana = 900;
-    altoVentana = 650;
+Jugador::Jugador()
+    : vida(100),
+      vidaMaxima(100),
+      posicionX(100),
+      posicionY(100),
+      anchoVentana(900),
+      altoVentana(650),
+      sprite(textura)
+{
+}
+
+bool Jugador::cargarImagen(string ruta) {
+
+    if (!textura.loadFromFile(ruta)) {
+        cout << "Error al cargar la imagen del jugador: "
+             << ruta << endl;
+        return false;
+    }
+
+    sprite.setPosition(sf::Vector2f(posicionX, posicionY));
+
+    return true;
 }
 
 // GET
@@ -114,7 +127,6 @@ void Jugador::usarObjeto(int id) {
 
         cout << "Has utilizado un botiquin." << endl;
         cout << "Vida actual: " << vida << endl;
-        historial.registrarEvento("El jugador utilizo un botiquin.");
     }
 
     else if (objeto->getTipo() == "Acceso") {
@@ -237,12 +249,9 @@ void Jugador::actualizar(float elapsed) {
 
 void Jugador::dibujar(sf::RenderWindow &w) {
 
-    sf::CircleShape jugador(15);
+    sprite.setPosition(sf::Vector2f(posicionX, posicionY));
 
-    jugador.setFillColor(sf::Color::Green);
-    jugador.setPosition(sf::Vector2f(posicionX, posicionY));
-
-    w.draw(jugador);
+    w.draw(sprite);
 }
 
 void Jugador::registrarEvento(string evento) {
