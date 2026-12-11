@@ -4,7 +4,7 @@
 
 Torreta::Torreta(int healty, int damage, int x, int y, int radio, int lack):Enemigo(healty,damage,x,y,radio),spTorreta(texTorreta){
     this->lack=lack;
-    if(!texTorreta.loadFromFile("assets/images/torreta.png"))
+    if(!texTorreta.loadFromFile("assets/images/Torreta.png"))
     return;
 	spTorreta.setTexture(texTorreta);
 	srand(time(0));
