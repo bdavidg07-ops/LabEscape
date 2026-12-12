@@ -122,28 +122,43 @@ void Jugador::cambiarDireccion(int direccion) {
         case 3:
             sprite.setTexture(texturaDerecha);
             break;
+
+        default:
+            return;
     }
 
+    sf::Vector2u dimensiones = sprite.getTexture().getSize();
+
     sprite.setOrigin(sf::Vector2f(
-        texturaFrente.getSize().x / 2.0f,
-        texturaFrente.getSize().y / 2.0f
+        dimensiones.x / 2.0f,
+        dimensiones.y / 2.0f
     ));
 }
 
 void Jugador::recibirDanio(int cantidad) {
-    if (cantidad > 0) {
+
+    if (cantidad > 0 && vida > 0) {
+
+        int vidaAnterior = vida;
+
         vida -= cantidad;
 
         if (vida < 0) {
             vida = 0;
         }
 
+        int danoRecibido = vidaAnterior - vida;
+
         historial.registrarEvento(
-            "El jugador recibio " + to_string(cantidad) + " puntos de dano."
+            "El jugador recibio " +
+            to_string(danoRecibido) +
+            " puntos de dano."
         );
 
         if (vida == 0) {
-            historial.registrarEvento("El jugador ha sido derrotado.");
+            historial.registrarEvento(
+                "El jugador ha sido derrotado."
+            );
         }
     }
 }
@@ -245,13 +260,15 @@ void Jugador::limitarMovimiento() {
     float mitadAncho = 15.0f;
     float mitadAlto = 15.0f;
 
-    if (texturaFrente.getSize().x > 0 &&
-        texturaFrente.getSize().y > 0) {
+    if (sprite.getTexture().getSize().x > 0 &&
+        sprite.getTexture().getSize().y > 0) {
+
+        sf::Vector2u dimensiones = sprite.getTexture().getSize();
 
         sf::Vector2f escala = sprite.getScale();
 
-        mitadAncho = texturaFrente.getSize().x * abs(escala.x) / 2.0f;
-        mitadAlto = texturaFrente.getSize().y * abs(escala.y) / 2.0f;
+        mitadAncho = dimensiones.x * abs(escala.x) / 2.0f;
+        mitadAlto = dimensiones.y * abs(escala.y) / 2.0f;
     }
 
     // LIMITE IZQUIERDO
@@ -403,6 +420,11 @@ void Jugador::activarMecanismo(Mecanismo &mecanismo) {
         return;
     }
 
+    if (mecanismo.estaActivo()) {
+        cout << "Este mecanismo ya esta activo." << endl;
+        return;
+    }
+
     mecanismo.activar();
 
     cout << "Mecanismo activado: "
@@ -414,29 +436,6 @@ void Jugador::activarMecanismo(Mecanismo &mecanismo) {
     );
 }
 
-bool Jugador::resolverMecanismo(Mecanismo &mecanismo) {
-    if (!estaVivo()) {
-        cout << "No puedes resolver mecanismos porque estas derrotado." << endl;
-        return false;
-    }
-
-    if (mecanismo.resolver()) {
-
-        cout << "Desafio resuelto: "
-             << mecanismo.getNombre() << endl;
-
-        historial.registrarEvento(
-            "El jugador resolvio: " +
-            mecanismo.getNombre()
-        );
-
-        return true;
-    }
-
-    cout << "No se pudo resolver el mecanismo. Intenta de nuevo." << endl;
-
-    return false;
-}
 
 bool Jugador::resolverAcertijo(Mecanismo &mecanismo,
                                string respuesta) {
@@ -542,6 +541,15 @@ bool Jugador::usarObjetoEnMecanismo(int idObjeto, Mecanismo &mecanismo) {
 
     // Obtener el objeto
     Objeto* objeto = inventario.obtenerObjeto(idObjeto);
+    if (objeto == nullptr) {
+        cout << "No se pudo obtener el objeto." << endl;
+        return false;
+    }
+
+    if (objeto->getTipo() != "Acceso") {
+        cout << "Necesitas una tarjeta de acceso." << endl;
+        return false;
+    }
 
     // Comprobar si el mecanismo necesita ese objeto
     if (!mecanismo.comprobarObjetoNecesario(idObjeto)) {
@@ -556,7 +564,7 @@ bool Jugador::usarObjetoEnMecanismo(int idObjeto, Mecanismo &mecanismo) {
     }
 
     // Resolver el mecanismo
-    if (mecanismo.resolver()) {
+    if (mecanismo.resolver(idObjeto)) {
 
         cout << "Has utilizado " << objeto->getNombre() << "." << endl;
         cout << "Mecanismo desbloqueado." << endl;

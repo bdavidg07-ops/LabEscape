@@ -1,7 +1,5 @@
 #include "../include/Objeto.h"
 #include <iostream>
-#include <SFML/Graphics/CircleShape.hpp>
-#include <SFML/Graphics/Color.hpp>
 using namespace std;
 
 // CONSTRUCTORES

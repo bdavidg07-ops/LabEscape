@@ -51,7 +51,7 @@ public:
 
     // METODOS
     void activar();
-    bool resolver();
+    bool resolver(int idObjeto);
     bool resolver(string respuesta);
     void reiniciar();
     void mostrarInformacion();

@@ -100,19 +100,30 @@ void Mecanismo::activar() {
     }
 }
 
-bool Mecanismo::resolver() {
+bool Mecanismo::resolver(int idObjeto) {
 
     if (tipo != "Acceso") {
         return false;
     }
 
-    if (activo && !resuelto) {
-        resuelto = true;
-        activo = false;
-        return true;
+    if (!activo || resuelto) {
+        return false;
     }
 
-    return false;
+    // Comprobar que tenga un objeto configurado
+    if (idObjetoNecesario == 0) {
+        return false;
+    }
+
+    // Comprobar que sea el objeto correcto
+    if (idObjeto != idObjetoNecesario) {
+        return false;
+    }
+
+    resuelto = true;
+    activo = false;
+
+    return true;
 }
 
 void Mecanismo::reiniciar() {
@@ -150,7 +161,9 @@ bool Mecanismo::resolver(string respuesta) {
 
 // DESAFIO DE CODIGO
 void Mecanismo::establecerCodigo(string codigo) {
-    codigoSeguridad = codigo;
+    if (!codigo.empty()) {
+        codigoSeguridad = codigo;
+    }
 }
 
 bool Mecanismo::comprobarCodigo(string codigo) {
@@ -201,7 +214,9 @@ bool Mecanismo::comprobarSecuencia(string secuencia) {
 }
 
 void Mecanismo::establecerObjetoNecesario(int id) {
-    idObjetoNecesario = id;
+    if (id > 0) {
+        idObjetoNecesario = id;
+    }
 }
 
 bool Mecanismo::comprobarObjetoNecesario(int id) {

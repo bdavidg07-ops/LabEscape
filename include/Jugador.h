@@ -65,7 +65,6 @@ public:
 
     // MECANISMOS
     void activarMecanismo(Mecanismo &mecanismo);
-    bool resolverMecanismo(Mecanismo &mecanismo);
     bool resolverAcertijo(Mecanismo &mecanismo, string respuesta);
     bool resolverCodigo(Mecanismo &mecanismo, string codigo);
     bool resolverSecuencia(Mecanismo &mecanismo, string secuencia);
