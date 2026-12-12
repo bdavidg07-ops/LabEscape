@@ -19,8 +19,11 @@ private:
     float anchoVentana;
     float altoVentana;
 
-    // IMAGEN DEL JUGADOR
-    sf::Texture textura;
+    // IMAGENES DEL JUGADOR
+    sf::Texture texturaFrente;
+    sf::Texture texturaAtras;
+    sf::Texture texturaIzquierda;
+    sf::Texture texturaDerecha;
     sf::Sprite sprite;
 
     Inventario inventario;
@@ -39,26 +42,36 @@ public:
     // SET
     void setPosicion(float x, float y);
 
-    // METODOS
+        // METODOS
     void recibirDanio(int cantidad);
     void curar(int cantidad);
-
     bool estaVivo();
 
+    // INVENTARIO
     void recogerObjeto(Objeto objeto);
     void usarObjeto(int id);
+    void mostrarInventario();
+    bool tieneObjeto(int id);
+
+    // MOVIMIENTO Y OBJETOS
     void limitarMovimiento();
     bool intentarRecogerObjeto(Objeto &objeto);
     bool intentarRecogerObjeto(ObjetoVisual &objetoVisual);
+    void cambiarDireccion(int direccion);
+    
+    // HISTORIAL
     void registrarEvento(string evento);
     void mostrarHistorial();
+
+    // MECANISMOS
     void activarMecanismo(Mecanismo &mecanismo);
     bool resolverMecanismo(Mecanismo &mecanismo);
     bool resolverAcertijo(Mecanismo &mecanismo, string respuesta);
-    bool cargarImagen(string ruta);
+
+    // IMAGENES
+    bool cargarImagenes(string rutaFrente, string rutaAtras,
+                        string rutaIzquierda, string rutaDerecha);
     void ajustarTamano(float ancho, float alto);
-    void mostrarInventario();
-    bool tieneObjeto(int id);
 
     // METODOS HEREDADOS
     void actualizar(float elapsed) override;

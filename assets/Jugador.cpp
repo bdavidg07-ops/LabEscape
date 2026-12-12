@@ -14,21 +14,43 @@ Jugador::Jugador()
       posicionY(100),
       anchoVentana(900),
       altoVentana(650),
-      sprite(textura)
+      sprite(texturaFrente)
 {
 }
 
 
-bool Jugador::cargarImagen(string ruta) {
+bool Jugador::cargarImagenes(string rutaFrente, string rutaAtras,
+                             string rutaIzquierda, string rutaDerecha) {
 
-    if (!textura.loadFromFile(ruta)) {
-        cout << "Error al cargar la imagen del jugador: "
-             << ruta << endl;
+    bool correcto = true;
+
+    if (!texturaFrente.loadFromFile(rutaFrente)) {
+        cout << "Error al cargar la imagen frontal." << endl;
+        correcto = false;
+    }
+
+    if (!texturaAtras.loadFromFile(rutaAtras)) {
+        cout << "Error al cargar la imagen trasera." << endl;
+        correcto = false;
+    }
+
+    if (!texturaIzquierda.loadFromFile(rutaIzquierda)) {
+        cout << "Error al cargar la imagen izquierda." << endl;
+        correcto = false;
+    }
+
+    if (!texturaDerecha.loadFromFile(rutaDerecha)) {
+        cout << "Error al cargar la imagen derecha." << endl;
+        correcto = false;
+    }
+
+    if (!correcto) {
         return false;
     }
 
-    // Colocar el origen en el centro de la imagen
-    sf::Vector2u dimensiones = textura.getSize();
+    sprite.setTexture(texturaFrente);
+
+    sf::Vector2u dimensiones = texturaFrente.getSize();
 
     sprite.setOrigin(sf::Vector2f(
         dimensiones.x / 2.0f,
@@ -42,7 +64,7 @@ bool Jugador::cargarImagen(string ruta) {
 
 void Jugador::ajustarTamano(float ancho, float alto) {
 
-    sf::Vector2u dimensiones = textura.getSize();
+    sf::Vector2u dimensiones = texturaFrente.getSize();
 
     if (dimensiones.x == 0 || dimensiones.y == 0) {
         return;
@@ -81,6 +103,33 @@ void Jugador::setPosicion(float x, float y) {
 }
 
 // METODOS
+void Jugador::cambiarDireccion(int direccion) {
+
+    switch (direccion) {
+
+        case 0:
+            sprite.setTexture(texturaFrente);
+            break;
+
+        case 1:
+            sprite.setTexture(texturaAtras);
+            break;
+
+        case 2:
+            sprite.setTexture(texturaIzquierda);
+            break;
+
+        case 3:
+            sprite.setTexture(texturaDerecha);
+            break;
+    }
+
+    sprite.setOrigin(sf::Vector2f(
+        texturaFrente.getSize().x / 2.0f,
+        texturaFrente.getSize().y / 2.0f
+    ));
+}
+
 void Jugador::recibirDanio(int cantidad) {
     if (cantidad > 0) {
         vida -= cantidad;
@@ -135,6 +184,10 @@ void Jugador::recogerObjeto(Objeto objeto) {
 }
 
 void Jugador::usarObjeto(int id) {
+    if (!estaVivo()) {
+        cout << "No puedes usar objetos porque estas derrotado." << endl;
+        return;
+   }
 
     // Comprobar si el objeto existe
     if (!inventario.buscarObjeto(id)) {
@@ -189,16 +242,16 @@ bool Jugador::tieneObjeto(int id) {
 
 void Jugador::limitarMovimiento() {
 
-    // Obtener el tamaño real del jugador
     float mitadAncho = 15.0f;
     float mitadAlto = 15.0f;
 
-    if (textura.getSize().x > 0 && textura.getSize().y > 0) {
+    if (texturaFrente.getSize().x > 0 &&
+        texturaFrente.getSize().y > 0) {
 
         sf::Vector2f escala = sprite.getScale();
 
-        mitadAncho = textura.getSize().x * abs(escala.x) / 2.0f;
-        mitadAlto = textura.getSize().y * abs(escala.y) / 2.0f;
+        mitadAncho = texturaFrente.getSize().x * abs(escala.x) / 2.0f;
+        mitadAlto = texturaFrente.getSize().y * abs(escala.y) / 2.0f;
     }
 
     // LIMITE IZQUIERDO
@@ -223,6 +276,9 @@ void Jugador::limitarMovimiento() {
 }
 
 bool Jugador::intentarRecogerObjeto(Objeto &objeto) {
+    if (!estaVivo()) {
+        return false;
+    }
 
     // Calcular distancia entre jugador y objeto
     float diferenciaX = posicionX - objeto.getPosicionX();
@@ -253,6 +309,10 @@ bool Jugador::intentarRecogerObjeto(Objeto &objeto) {
 
 bool Jugador::intentarRecogerObjeto(ObjetoVisual &objetoVisual) {
 
+    if (!estaVivo()) {
+        return false;
+    }
+
     if (objetoVisual.estaRecogido()) {
         return false;
     }
@@ -268,48 +328,53 @@ bool Jugador::intentarRecogerObjeto(ObjetoVisual &objetoVisual) {
 // METODOS HEREDADOS
 void Jugador::actualizar(float elapsed) {
 
+    if (!estaVivo()) {
+        return;
+    }
+
     float velocidad = 200.0f;
+    float movimientoX = 0.0f;
+    float movimientoY = 0.0f;
 
-    // Variables para almacenar la direccion
-    float movimientoX = 0;
-    float movimientoY = 0;
+    // MOVIMIENTO Y DIRECCION
 
-    // MOVIMIENTO HORIZONTAL
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) {
-        movimientoX += 1;
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)) {
+        movimientoY = -1.0f;
+        cambiarDireccion(1);
+    }
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) {
+        movimientoY = 1.0f;
+        cambiarDireccion(0);
     }
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A)) {
-        movimientoX -= 1;
+        movimientoX = -1.0f;
+        cambiarDireccion(2);
     }
 
-    // MOVIMIENTO VERTICAL
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) {
-        movimientoY += 1;
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) {
+        movimientoX = 1.0f;
+        cambiarDireccion(3);
     }
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)) {
-        movimientoY -= 1;
-    }
+    // NORMALIZAR MOVIMIENTO DIAGONAL
 
-    // CORREGIR VELOCIDAD DIAGONAL
-    float magnitud = sqrt(
-        movimientoX * movimientoX +
-        movimientoY * movimientoY
-    );
-
-    if (magnitud > 0) {
-        movimientoX /= magnitud;
-        movimientoY /= magnitud;
+    if (movimientoX != 0 && movimientoY != 0) {
+        movimientoX *= 0.7071f;
+        movimientoY *= 0.7071f;
     }
 
     // ACTUALIZAR POSICION
+
     posicionX += movimientoX * velocidad * elapsed;
     posicionY += movimientoY * velocidad * elapsed;
 
-    // LIMITAR MOVIMIENTO
     limitarMovimiento();
-}
+
+    sprite.setPosition(sf::Vector2f(posicionX, posicionY));
+} 
+
 
 void Jugador::dibujar(sf::RenderWindow &w) {
 
@@ -327,6 +392,10 @@ void Jugador::mostrarHistorial() {
 }
 
 void Jugador::activarMecanismo(Mecanismo &mecanismo) {
+    if (!estaVivo()) {
+        cout << "No puedes activar mecanismos porque estas derrotado." << endl;
+        return;
+    }
 
     if (mecanismo.estaResuelto()) {
         cout << "Este mecanismo ya fue resuelto." << endl;
@@ -345,6 +414,10 @@ void Jugador::activarMecanismo(Mecanismo &mecanismo) {
 }
 
 bool Jugador::resolverMecanismo(Mecanismo &mecanismo) {
+    if (!estaVivo()) {
+        cout << "No puedes resolver mecanismos porque estas derrotado." << endl;
+        return false;
+    }
 
     if (mecanismo.resolver()) {
 
@@ -366,6 +439,10 @@ bool Jugador::resolverMecanismo(Mecanismo &mecanismo) {
 
 bool Jugador::resolverAcertijo(Mecanismo &mecanismo,
                                string respuesta) {
+    if (!estaVivo()) {
+        cout << "No puedes resolver acertijos porque estas derrotado." << endl;
+        return false;
+    }
 
     if (mecanismo.resolver(respuesta)) {
 
