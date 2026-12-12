@@ -69,6 +69,7 @@ public:
     bool resolverAcertijo(Mecanismo &mecanismo, string respuesta);
     bool resolverCodigo(Mecanismo &mecanismo, string codigo);
     bool resolverSecuencia(Mecanismo &mecanismo, string secuencia);
+    bool usarObjetoEnMecanismo(int idObjeto, Mecanismo &mecanismo);
 
     // IMAGENES
     bool cargarImagenes(string rutaFrente, string rutaAtras,

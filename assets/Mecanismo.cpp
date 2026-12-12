@@ -101,6 +101,11 @@ void Mecanismo::activar() {
 }
 
 bool Mecanismo::resolver() {
+
+    if (tipo != "Acceso") {
+        return false;
+    }
+
     if (activo && !resuelto) {
         resuelto = true;
         activo = false;
@@ -126,11 +131,17 @@ void Mecanismo::mostrarInformacion() {
 
 bool Mecanismo::resolver(string respuesta) {
 
-    if (activo && !resuelto && respuesta == solucion) {
+    if (tipo != "Acertijo") {
+        return false;
+    }
 
+    if (!activo || resuelto || solucion.empty()) {
+        return false;
+    }
+
+    if (respuesta == solucion) {
         resuelto = true;
         activo = false;
-
         return true;
     }
 
@@ -143,13 +154,18 @@ void Mecanismo::establecerCodigo(string codigo) {
 }
 
 bool Mecanismo::comprobarCodigo(string codigo) {
+    if (codigoSeguridad.empty()) {
+        return false;
+    }
 
-    // Comprobar que el mecanismo este activo
+    if (tipo != "Codigo") {
+        return false;
+    }
+
     if (!activo || resuelto) {
         return false;
     }
 
-    // Comparar el codigo ingresado con el correcto
     if (codigo == codigoSeguridad) {
         resuelto = true;
         activo = false;
@@ -167,17 +183,32 @@ void Mecanismo::establecerSecuencia(string secuencia) {
 
 bool Mecanismo::comprobarSecuencia(string secuencia) {
 
-    // Comprobar que el mecanismo este activo
-    if (!activo || resuelto) {
+    if (tipo != "Secuencia") {
         return false;
     }
 
-    // Comparar la secuencia ingresada con la correcta
+    if (!activo || resuelto || secuenciaCorrecta.empty()) {
+        return false;
+    }
+
     if (secuencia == secuenciaCorrecta) {
         resuelto = true;
         activo = false;
         return true;
-   }
+    }
 
     return false;
+}
+
+void Mecanismo::establecerObjetoNecesario(int id) {
+    idObjetoNecesario = id;
+}
+
+bool Mecanismo::comprobarObjetoNecesario(int id) {
+
+    if (idObjetoNecesario == 0) {
+        return true;
+    }
+
+    return idObjetoNecesario == id;
 }

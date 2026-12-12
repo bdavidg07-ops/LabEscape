@@ -325,6 +325,7 @@ bool Jugador::intentarRecogerObjeto(ObjetoVisual &objetoVisual) {
     return false;
 }
 
+
 // METODOS HEREDADOS
 void Jugador::actualizar(float elapsed) {
 
@@ -522,6 +523,51 @@ bool Jugador::resolverSecuencia(Mecanismo &mecanismo, string secuencia) {
     historial.registrarEvento(
         "El jugador fallo al intentar resolver una secuencia electrica."
     );
+
+    return false;
+}
+
+bool Jugador::usarObjetoEnMecanismo(int idObjeto, Mecanismo &mecanismo) {
+
+    if (!estaVivo()) {
+        cout << "No puedes utilizar mecanismos porque estas derrotado." << endl;
+        return false;
+    }
+
+    // Comprobar si el jugador tiene el objeto
+    if (!inventario.buscarObjeto(idObjeto)) {
+        cout << "No tienes el objeto necesario." << endl;
+        return false;
+    }
+
+    // Obtener el objeto
+    Objeto* objeto = inventario.obtenerObjeto(idObjeto);
+
+    // Comprobar si el mecanismo necesita ese objeto
+    if (!mecanismo.comprobarObjetoNecesario(idObjeto)) {
+        cout << "Este objeto no permite utilizar el mecanismo." << endl;
+        return false;
+    }
+
+    // Comprobar si el mecanismo esta activo
+    if (!mecanismo.estaActivo()) {
+        cout << "El mecanismo no esta activo." << endl;
+        return false;
+    }
+
+    // Resolver el mecanismo
+    if (mecanismo.resolver()) {
+
+        cout << "Has utilizado " << objeto->getNombre() << "." << endl;
+        cout << "Mecanismo desbloqueado." << endl;
+
+        historial.registrarEvento(
+            "El jugador utilizo " + objeto->getNombre() +
+            " en el mecanismo " + mecanismo.getNombre()
+        );
+
+        return true;
+    }
 
     return false;
 }
