@@ -1,6 +1,7 @@
 #include "EscenaControlCentral.h"
 Central::Central():spFondo(txFondo) {
-	txFondo.loadFromFile("assets/images/central.png");
+	if(!txFondo.loadFromFile("assets/images/central.png"))
+	return;
     spFondo.setTexture(txFondo);
 }
 

@@ -1,6 +1,7 @@
 #include "EscenaLab.h"
 Lab::Lab():spFondo(txFondo) {
-	txFondo.loadFromFile("assets/images/laboratory.png");
+	if(!txFondo.loadFromFile("assets/images/laboratory.png"))
+	return;
     spFondo.setTexture(txFondo);
 }
 

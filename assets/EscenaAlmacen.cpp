@@ -1,6 +1,7 @@
 #include "EscenaAlmacen.h"
 Almacen::Almacen():spFondo(txFondo) {
-	txFondo.loadFromFile("assets/images/almacen.png");
+	if(!txFondo.loadFromFile("assets/images/almacen.png"))
+	return;
     spFondo.setTexture(txFondo);
 }
 
@@ -19,9 +20,9 @@ void Almacen::actualizar(float elapsed) {
 	para_eliminar.clear();
 }
 
-void Almacen::process_event(const sf::Event &e){
+/*void Almacen::process_event(const sf::Event &e){
 	
-}
+}*/
 
 void Almacen::dibujar(sf::RenderWindow &w){
 	for(auto e: entidades){

@@ -1,6 +1,6 @@
 #include "EscenaServidores.h"
 Servidores::Servidores():spFondo(txFondo) {
-	txFondo.loadFromFile("assets/images/servers.png");
+	if(!txFondo.loadFromFile("assets/images/servers.png")) return;
     spFondo.setTexture(txFondo);
 }
 
@@ -19,9 +19,9 @@ void Servidores::actualizar(float elapsed) {
 	para_eliminar.clear();
 }
 
-void Servidores::process_event(const sf::Event &e){
+/*void Servidores::process_event(const sf::Event &e){
 	
-}
+}*/
 
 void Servidores::dibujar(sf::RenderWindow &w){
 	for(auto e: entidades){

@@ -1,6 +1,7 @@
 #include "EscenaSalida.h"
 Exit::Exit():spFondo(txFondo) {
-	txFondo.loadFromFile("assets/images/exit.png");
+	if(!txFondo.loadFromFile("assets/images/exit.png"))
+	return;
     spFondo.setTexture(txFondo);
 }
 

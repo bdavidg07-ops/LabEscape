@@ -1,6 +1,7 @@
 #include "EscenaRecepcion.h"
 Reception::Reception():spFondo(txFondo) {
-	txFondo.loadFromFile("assets/images/reception.png");
+	if(!txFondo.loadFromFile("assets/images/reception.png"))
+	return;
     spFondo.setTexture(txFondo);
 }
 

@@ -1,6 +1,7 @@
 #include "EscenaEnfermeria.h"
 Enfermeria::Enfermeria():spFondo(txFondo) {
-	txFondo.loadFromFile("assets/images/enfermeria.png");
+	if(!txFondo.loadFromFile("assets/images/enfermeria.png"))
+	return;
     spFondo.setTexture(txFondo);
 }
 

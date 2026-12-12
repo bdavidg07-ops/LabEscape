@@ -1,6 +1,6 @@
 #include "EscenaSeguridad.h"
 Security::Security():spFondo(txFondo) {
-	txFondo.loadFromFile("assets/images/security.jepg");
+	if(!txFondo.loadFromFile("assets/images/security.jepg")) return;
     spFondo.setTexture(txFondo);
 }
 
