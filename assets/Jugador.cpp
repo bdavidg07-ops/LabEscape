@@ -466,3 +466,62 @@ bool Jugador::resolverAcertijo(Mecanismo &mecanismo,
 
     return false;
 }
+
+// DESAFIO DE CODIGO DE SEGURIDAD
+
+bool Jugador::resolverCodigo(Mecanismo &mecanismo, string codigo) {
+
+    if (!estaVivo()) {
+        cout << "No puedes resolver desafios porque estas derrotado." << endl;
+        return false;
+    }
+
+    if (mecanismo.comprobarCodigo(codigo)) {
+
+        cout << "Codigo de seguridad correcto." << endl;
+
+        historial.registrarEvento(
+            "El jugador resolvio el codigo de seguridad."
+        );
+
+        return true;
+    }
+
+    cout << "Codigo incorrecto." << endl;
+
+    historial.registrarEvento(
+        "El jugador fallo al intentar resolver un codigo de seguridad."
+    );
+
+    return false;
+}
+
+
+// DESAFIO DE SECUENCIA ELECTRICA
+
+bool Jugador::resolverSecuencia(Mecanismo &mecanismo, string secuencia) {
+
+    if (!estaVivo()) {
+        cout << "No puedes resolver desafios porque estas derrotado." << endl;
+        return false;
+    }
+
+    if (mecanismo.comprobarSecuencia(secuencia)) {
+
+        cout << "Secuencia electrica correcta." << endl;
+
+        historial.registrarEvento(
+            "El jugador resolvio la secuencia electrica."
+        );
+
+        return true;
+    }
+
+    cout << "Secuencia incorrecta." << endl;
+
+    historial.registrarEvento(
+        "El jugador fallo al intentar resolver una secuencia electrica."
+    );
+
+    return false;
+}

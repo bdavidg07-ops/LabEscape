@@ -78,7 +78,7 @@ void ObjetoVisual::recoger() {
 
 // METODOS HEREDADOS
 void ObjetoVisual::actualizar(float elapsed) {
-
+    // El objeto no necesita actualizarse porque permanece estatico.
 }
 
 void ObjetoVisual::dibujar(sf::RenderWindow &w) {

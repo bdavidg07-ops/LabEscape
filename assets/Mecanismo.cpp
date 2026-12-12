@@ -12,6 +12,9 @@ Mecanismo::Mecanismo() {
     activo = false;
     resuelto = false;
     solucion = "";
+    codigoSeguridad = "";
+    secuenciaCorrecta = "";
+    idObjetoNecesario = 0;
 }
 
 Mecanismo::Mecanismo(int id, string nombre,
@@ -23,6 +26,9 @@ Mecanismo::Mecanismo(int id, string nombre,
     activo = false;
     resuelto = false;
     solucion = "";
+    codigoSeguridad = "";
+    secuenciaCorrecta = "";
+    idObjetoNecesario = 0;
 }
 
 Mecanismo::Mecanismo(int id, string nombre,
@@ -37,6 +43,9 @@ Mecanismo::Mecanismo(int id, string nombre,
 
     activo = false;
     resuelto = false;
+    codigoSeguridad = "";
+    secuenciaCorrecta = "";
+    idObjetoNecesario = 0;
 }
 
 // GET
@@ -105,7 +114,6 @@ void Mecanismo::reiniciar() {
     activo = false;
     resuelto = false;
 }
-
 void Mecanismo::mostrarInformacion() {
     cout << "\n=== MECANISMO ===" << endl;
     cout << "ID: " << id << endl;
@@ -125,6 +133,51 @@ bool Mecanismo::resolver(string respuesta) {
 
         return true;
     }
+
+    return false;
+}
+
+// DESAFIO DE CODIGO
+void Mecanismo::establecerCodigo(string codigo) {
+    codigoSeguridad = codigo;
+}
+
+bool Mecanismo::comprobarCodigo(string codigo) {
+
+    // Comprobar que el mecanismo este activo
+    if (!activo || resuelto) {
+        return false;
+    }
+
+    // Comparar el codigo ingresado con el correcto
+    if (codigo == codigoSeguridad) {
+        resuelto = true;
+        activo = false;
+        return true;
+    }
+
+    return false;
+}
+
+// DESAFIO DE SECUENCIA ELECTRICA
+
+void Mecanismo::establecerSecuencia(string secuencia) {
+    secuenciaCorrecta = secuencia;
+}
+
+bool Mecanismo::comprobarSecuencia(string secuencia) {
+
+    // Comprobar que el mecanismo este activo
+    if (!activo || resuelto) {
+        return false;
+    }
+
+    // Comparar la secuencia ingresada con la correcta
+    if (secuencia == secuenciaCorrecta) {
+        resuelto = true;
+        activo = false;
+        return true;
+   }
 
     return false;
 }

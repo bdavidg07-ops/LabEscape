@@ -17,6 +17,15 @@ private:
     // RESPUESTA DEL ACERTIJO
     string solucion;
 
+    // DESAFIO DE CODIGO
+    string codigoSeguridad;
+
+    // DESAFIO DE SECUENCIA ELECTRICA
+    string secuenciaCorrecta;
+
+    // OBJETO NECESARIO PARA ACTIVAR EL MECANISMO
+    int idObjetoNecesario;
+
 public:
     // CONSTRUCTORES
     Mecanismo();
@@ -46,6 +55,17 @@ public:
     bool resolver(string respuesta);
     void reiniciar();
     void mostrarInformacion();
+
+    // DESAFIOS
+   void establecerCodigo(string codigo);
+   bool comprobarCodigo(string codigo);
+
+   // DESAFIO DE SECUENCIA
+   void establecerSecuencia(string secuencia);
+   bool comprobarSecuencia(string secuencia);
+
+   void establecerObjetoNecesario(int id);
+   bool comprobarObjetoNecesario(int id);
 };
 
 #endif

@@ -58,7 +58,7 @@ public:
     bool intentarRecogerObjeto(Objeto &objeto);
     bool intentarRecogerObjeto(ObjetoVisual &objetoVisual);
     void cambiarDireccion(int direccion);
-    
+
     // HISTORIAL
     void registrarEvento(string evento);
     void mostrarHistorial();
@@ -67,6 +67,8 @@ public:
     void activarMecanismo(Mecanismo &mecanismo);
     bool resolverMecanismo(Mecanismo &mecanismo);
     bool resolverAcertijo(Mecanismo &mecanismo, string respuesta);
+    bool resolverCodigo(Mecanismo &mecanismo, string codigo);
+    bool resolverSecuencia(Mecanismo &mecanismo, string secuencia);
 
     // IMAGENES
     bool cargarImagenes(string rutaFrente, string rutaAtras,
