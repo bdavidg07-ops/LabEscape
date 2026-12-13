@@ -1,39 +1,30 @@
-#include "EscenaRecepcion.h"
-Reception::Reception():spFondo(txFondo) {
-	if(!txFondo.loadFromFile("assets/images/reception.png"))
-	return;
-    spFondo.setTexture(txFondo);
+#include "../include/EscenaRecepcion.h"
+#include <iostream>
+
+using namespace std;
+
+// CONSTRUCTOR
+Reception::Reception() : spFondo(txFondo) {
+
+    if (!txFondo.loadFromFile("assets/images/recepcion.png")) {
+        cout << "Error al cargar el fondo de recepcion." << endl;
+    }
 }
 
-void Reception::actualizar(float elapsed) {	
-	for(auto e: entidades){
-		e->actualizar(elapsed);
-	}
-	
-	// elimina actores
-	for(auto d: para_eliminar){
-		auto it = std::find(entidades.begin(), entidades.end(), d);
-		if(it != entidades.end()){
-			entidades.erase(it);
-		}
-	}
-	para_eliminar.clear();
+// ACTUALIZAR ESCENA
+void Reception::actualizar(float elapsed) {
+
+    // Actualiza las entidades heredadas de BaseScene
+    BaseScene::actualizar(elapsed);
 }
 
-void Reception::process_event(const sf::Event &e){
-	
-}
+// DIBUJAR ESCENA
+void Reception::dibujar(sf::RenderWindow &w) {
 
-void Reception::dibujar(sf::RenderWindow &w){
-	for(auto e: entidades){
-		e->dibujar(w);
-	}
-}
+    // Primero dibuja el fondo
+    w.draw(spFondo);
 
-void Reception::add(Entidad *e){
-	entidades.push_back(e);
+    // Después dibuja las entidades de la escena
+    BaseScene::dibujar(w);
 }
-
-void Reception::remove(Entidad *e){
-	para_eliminar.push_back(e);
-}
+  
