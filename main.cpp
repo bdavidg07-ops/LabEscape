@@ -2,7 +2,7 @@
 #include <optional>
 #include <iostream>
 
-#include "include/EscenaRecepcion.h"
+#include ".../include/EscenaRecepcion.h"
 
 using namespace std;
 
