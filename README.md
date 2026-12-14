@@ -13,10 +13,10 @@ distintos acertijos y desafíos que se presentan a lo largo del recorrido.
 
 
 #### ESTRUCTURA
-  main.cpp          Integracion de todos los modulos
-  src/              Codigo fuente (.cpp)
-  include/          Encabezados (.h)
-  assets/images/    Imagenes del juego
+-  main.cpp          Integracion de todos los modulos
+-  src/              Codigo fuente (.cpp)
+-  include/          Encabezados (.h)
+-  assets/images/    Imagenes del juego
 
 ### REQUISITOS
   - Compilador C++17 (g++ 9 o superior, clang++ o Visual Studio 2019/2022)
